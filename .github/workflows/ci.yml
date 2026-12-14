@@ -31,17 +31,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
-      # Base real para los tests de integración y concurrencia. Los tests crean y migran "uber_db_test" solos.
+      # Base real para los tests de integración y concurrencia. Los tests crean y migran "rumbo_db_test" solos.
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: uber_user
+          POSTGRES_USER: rumbo_user
           POSTGRES_PASSWORD: ci_only_password_not_a_secret
-          POSTGRES_DB: uber_db
+          POSTGRES_DB: rumbo_db
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U uber_user -d uber_db"
+          --health-cmd "pg_isready -U rumbo_user -d rumbo_db"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -56,7 +56,7 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql://uber_user:ci_only_password_not_a_secret@localhost:5432/uber_db
+      DATABASE_URL: postgresql://rumbo_user:ci_only_password_not_a_secret@localhost:5432/rumbo_db
       TEST_REDIS_URL: redis://localhost:6379/15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -105,19 +105,19 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: uber_user
+          POSTGRES_USER: rumbo_user
           POSTGRES_PASSWORD: ci_only_password_not_a_secret
-          POSTGRES_DB: uber_db_e2e_test
+          POSTGRES_DB: rumbo_db_e2e_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U uber_user -d uber_db_e2e_test"
+          --health-cmd "pg_isready -U rumbo_user -d rumbo_db_e2e_test"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
       # Base de E2E (la leen playwright.config.ts y e2e/support/env.ts).
-      E2E_DATABASE_URL: postgresql://uber_user:ci_only_password_not_a_secret@localhost:5432/uber_db_e2e_test
+      E2E_DATABASE_URL: postgresql://rumbo_user:ci_only_password_not_a_secret@localhost:5432/rumbo_db_e2e_test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

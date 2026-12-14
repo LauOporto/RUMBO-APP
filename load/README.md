@@ -44,11 +44,11 @@ los límites de tasa normales. Se levanta una instancia aparte, con una base pro
 
 ```bash
 # Una vez: base propia para las pruebas de carga (mismo usuario que el .env)
-psql -U uber_user -h localhost -d postgres -c "CREATE DATABASE uber_db_carga_test"
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test npm run setup
+psql -U rumbo_user -h localhost -d postgres -c "CREATE DATABASE rumbo_db_carga_test"
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test npm run setup
 
 # Cada vez, desde backend/ (sintaxis bash; en PowerShell: $env:PORT=3301; ... ; npx tsx src/server.ts)
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test \
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test \
 PORT=3301 LOCATION_MODE=optimized \
 RATE_LIMIT_MAX=100000000 AUTH_RATE_LIMIT_MAX=1000000 \
 LOCATION_RATE_LIMIT_PER_MINUTE=1000000 RIDE_RATE_LIMIT_PER_MINUTE=1000000 \

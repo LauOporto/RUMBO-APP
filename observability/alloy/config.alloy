@@ -55,7 +55,7 @@ discovery.docker "backend" {
   }
 }
 
-// Etiqueta de contenedor legible ("/uber_backend_api" → "uber_backend_api").
+// Etiqueta de contenedor legible ("/rumbo_backend_api" → "rumbo_backend_api").
 discovery.relabel "backend" {
   targets = []
 

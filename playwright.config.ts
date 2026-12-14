@@ -4,8 +4,8 @@ import { BACKEND_ENV, BACKEND_PORT, BACKEND_URL, FRONTEND_PORT, FRONTEND_URL } f
 /**
  * Pruebas End-to-End. Ver e2e/README.md.
  *
- * Levanta un backend y un frontend propios (3201 / 5273) sobre la base uber_db_e2e_test: no choca con el entorno
- * de desarrollo (3000 / 5173 / uber_db).
+ * Levanta un backend y un frontend propios (3201 / 5273) sobre la base rumbo_db_e2e_test: no choca con el entorno
+ * de desarrollo (3000 / 5173 / rumbo_db).
  */
 const isCI = !!process.env.CI;
 

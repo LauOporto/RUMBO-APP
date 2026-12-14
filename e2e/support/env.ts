@@ -6,7 +6,7 @@ import path from 'node:path';
  * Configuración compartida por playwright.config.ts, el globalSetup y los tests.
  *
  * Decisión: las pruebas E2E corren contra un backend y un frontend PROPIOS (puertos 3201 y 5273) y una base
- * PROPIA (uber_db_e2e_test). Así se pueden correr con el entorno de desarrollo levantado (3000 / 5173 / uber_db)
+ * PROPIA (rumbo_db_e2e_test). Así se pueden correr con el entorno de desarrollo levantado (3000 / 5173 / rumbo_db)
  * sin pisarle los datos a nadie, y los tests pueden borrar viajes libremente.
  */
 
@@ -24,7 +24,7 @@ export const SEED_PASSWORD = 'Demo1234!';
 /**
  * URL de la base E2E:
  *   1. E2E_DATABASE_URL si está definida (la usa el CI);
- *   2. si no, el DATABASE_URL del entorno o del .env de la raíz, cambiando el nombre de la base por uber_db_e2e_test
+ *   2. si no, el DATABASE_URL del entorno o del .env de la raíz, cambiando el nombre de la base por rumbo_db_e2e_test
  *      (mismo usuario, contraseña y host que la base de desarrollo).
  * Se lee el .env con util.parseEnv para NO cargarlo en process.env: si no, PORT=3000 y compañía se filtrarían a
  * los servidores de prueba.
@@ -41,7 +41,7 @@ function resolveE2eDatabaseUrl(): string {
     throw new Error('No hay E2E_DATABASE_URL ni DATABASE_URL (en el entorno o en .env): no sé a qué PostgreSQL conectarme.');
   }
   const url = new URL(base);
-  url.pathname = '/uber_db_e2e_test';
+  url.pathname = '/rumbo_db_e2e_test';
   return url.toString();
 }
 

@@ -17,7 +17,7 @@ import { currentRequestContext } from '../../infrastructure/observability/reques
  *   pedidos en 15 minutos (el global es 100). Lo cubre su propio límite por chofer.
  */
 
-const RATE_LIMIT_ERROR_BASE = 'https://api.uber-tpi.utn.edu.ar/errors/';
+const RATE_LIMIT_ERROR_BASE = 'https://api.rumbo.example/errors/';
 const LOCATION_PATH = '/v1/driver/location';
 
 function problemHandler(code: string, title: string, detail: string): Options['handler'] {

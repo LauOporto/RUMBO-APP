@@ -81,7 +81,7 @@ misma app, con narración. Para un solo acto: `-- 3`.
 1. Cotizá 3 o 4 veces. En **Sistema → Redis y caché** suben los aciertos de la tarifa.
 2. Como admin, en "Admin", guardá la tarifa del auto (crea una versión nueva).
 3. La próxima cotización usa la versión nueva sin esperar el TTL: es la **invalidación**.
-4. En la terminal: `docker exec uber_redis redis-cli TTL rumbo:drivers:pos:<id-del-chofer>`. Cuenta hacia atrás desde 30.
+4. En la terminal: `docker exec rumbo_redis redis-cli TTL rumbo:drivers:pos:<id-del-chofer>`. Cuenta hacia atrás desde 30.
 5. Cerrá la ventana del chofer (deja de reportar). A los 30 s ya no cuenta como "chofer cerca" al cotizar.
 
 **Qué decir:**

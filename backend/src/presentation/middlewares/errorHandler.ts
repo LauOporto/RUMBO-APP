@@ -33,7 +33,7 @@ export const errorHandler = (
 ): void => {
   let statusCode = 500;
   let code = 'INTERNAL_SERVER_ERROR';
-  let type = 'https://api.uber-tpi.utn.edu.ar/errors/internal-error';
+  let type = 'https://api.rumbo.example/errors/internal-error';
   let detail = 'Ocurrió un error inesperado en el servidor.';
   let title = 'Internal Server Error';
   let invalidParams: Array<{ name: string; reason: string }> | undefined;
@@ -43,13 +43,13 @@ export const errorHandler = (
   if (parserProblem) {
     statusCode = parserProblem.status;
     code = parserProblem.code;
-    type = `https://api.uber-tpi.utn.edu.ar/errors/${code.toLowerCase().replace(/_/g, '-')}`;
+    type = `https://api.rumbo.example/errors/${code.toLowerCase().replace(/_/g, '-')}`;
     title = 'Invalid Request Body';
     detail = parserProblem.detail;
   } else if (err instanceof DomainError) {
     statusCode = DOMAIN_ERROR_HTTP_STATUS[err.code];
     code = err.code;
-    type = `https://api.uber-tpi.utn.edu.ar/errors/${err.code.toLowerCase().replace(/_/g, '-')}`;
+    type = `https://api.rumbo.example/errors/${err.code.toLowerCase().replace(/_/g, '-')}`;
     title = 'Domain Rule Violation';
     // Un 500 nunca expone el mensaje interno al cliente.
     if (statusCode < 500) {
@@ -99,7 +99,7 @@ export const errorHandler = (
 
 export const notFoundHandler = (req: Request, res: Response): void => {
   const problemDetails: ProblemDetails = {
-    type: 'https://api.uber-tpi.utn.edu.ar/errors/not-found',
+    type: 'https://api.rumbo.example/errors/not-found',
     title: 'Not Found',
     status: 404,
     detail: `La ruta '${req.originalUrl}' con método '${req.method}' no existe en esta API.`,

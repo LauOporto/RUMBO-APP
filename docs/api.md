@@ -79,7 +79,7 @@ Todos los errores, incluidos 404 de ruta inexistente y 429, responden así:
 
 ```json
 {
-  "type": "https://api.uber-tpi.utn.edu.ar/errors/ride-not-available",
+  "type": "https://api.rumbo.example/errors/ride-not-available",
   "title": "Domain Rule Violation",
   "status": 409,
   "detail": "El viaje ya no está disponible",

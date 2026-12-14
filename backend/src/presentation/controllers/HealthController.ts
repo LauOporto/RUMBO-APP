@@ -39,7 +39,7 @@ export class HealthController {
 
   public getInfo(_req: Request, res: Response): void {
     res.status(200).json({
-      name: 'Uber-like Realtime & REST API',
+      name: 'RUMBO Realtime & REST API',
       description: 'API del Trabajo Práctico Integrador - Programación IV (UTN FRRe)',
       version: '1.0.0',
       docsUrl: '/docs',

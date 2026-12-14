@@ -392,32 +392,32 @@ consistencia.
 | Máquina | Intel Core i3-12100 (4 núcleos / 8 hilos), 15,8 GB RAM |
 | Sistema operativo | Windows 11 Pro 10.0.26300, x64 |
 | Node.js | v26.12.1 (el proyecto declara Node 22; la máquina de desarrollo tiene 26) |
-| Base de datos | PostgreSQL 18.6 (servicio nativo de Windows, sin Docker), base propia `uber_db_carga_test` |
+| Base de datos | PostgreSQL 18.6 (servicio nativo de Windows, sin Docker), base propia `rumbo_db_carga_test` |
 | Proceso medido | `npm run bench:assignment` (Node + `pg`, pool de 20 conexiones como el servidor) |
 | Otros procesos | La app de desarrollo (`npm run dev`, puertos 3000 y 5173) abierta y ociosa; Docker Desktop con Redis y la pasarela de pagos |
 | Piso del lag | ~16 ms por la granularidad del temporizador de Windows |
 
 ### 2.4 Comandos exactos
 
-Desde la raíz del repositorio (sintaxis bash, Git Bash en Windows). `<password>` es la de `uber_user` del `.env`.
+Desde la raíz del repositorio (sintaxis bash, Git Bash en Windows). `<password>` es la de `rumbo_user` del `.env`.
 La base tiene que terminar en `_test`: el script la vacía al empezar cada corrida.
 
 ```bash
 # Una vez: base propia para medir (si no existe), con el esquema
-psql -U uber_user -h localhost -d postgres -c "CREATE DATABASE uber_db_carga_test"
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test npm run migrate
+psql -U rumbo_user -h localhost -d postgres -c "CREATE DATABASE rumbo_db_carga_test"
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test npm run migrate
 
 # Versión ingenua y versión final: 3 corridas de 30 s cada una
-npm run bench:assignment -- --database-url postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test \
+npm run bench:assignment -- --database-url postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test \
   --mode naive --runs 3 --duration 30 --output ../docs/mediciones/carrera-naive.json
-npm run bench:assignment -- --database-url postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test \
+npm run bench:assignment -- --database-url postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test \
   --mode locked --runs 3 --duration 30 --output ../docs/mediciones/carrera-locked.json
 ```
 
 Tercer escenario (hipótesis complementaria de la sección 2.2.1):
 
 ```bash
-npm run bench:assignment -- --database-url postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test \
+npm run bench:assignment -- --database-url postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test \
   --mode unprotected --runs 3 --duration 30 --output ../docs/mediciones/carrera-unprotected.json
 ```
 
@@ -573,7 +573,7 @@ Esperamos que:
 | Máquina | Intel Core i3-12100 (4 núcleos / 8 hilos), 15,8 GB RAM (7,8 GB libres al empezar) |
 | Sistema operativo | Windows 11 Pro 10.0.26300, x64 |
 | Node.js | v26.12.1 (el proyecto declara Node 22; la máquina de desarrollo tiene 26) |
-| Base de datos | PostgreSQL 18.6 (servicio nativo de Windows, sin Docker), base propia `uber_db_carga_test` con migraciones y seed |
+| Base de datos | PostgreSQL 18.6 (servicio nativo de Windows, sin Docker), base propia `rumbo_db_carga_test` con migraciones y seed |
 | Generador de carga | k6 v2.4.0 (Windows); simulador propio (`npm run simulate`) con el mismo Node |
 | Docker | No: servidor, base, simulador y k6 en la misma máquina, compitiendo por la misma CPU |
 | Otros procesos | El servidor de desarrollo (puerto 3000) y Vite (5173) abiertos y ociosos; otros procesos de desarrollo (editor, terminales, tests de otras ramas) que pueden haber usado CPU durante las corridas |
@@ -586,17 +586,17 @@ Esperamos que:
 
 ### 3.5 Comandos exactos
 
-Desde `backend/` (sintaxis bash, Git Bash en Windows). `<password>` es la de `uber_user` del `.env`.
+Desde `backend/` (sintaxis bash, Git Bash en Windows). `<password>` es la de `rumbo_user` del `.env`.
 
 ```bash
 # Una vez: base propia para medir
-psql -U uber_user -h localhost -d postgres -c "CREATE DATABASE uber_db_carga_test"
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test npm run setup
+psql -U rumbo_user -h localhost -d postgres -c "CREATE DATABASE rumbo_db_carga_test"
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test npm run setup
 
 # Terminal 1 — servidor de medición, UNA INSTANCIA NUEVA POR ESCENARIO (MODE=optimized para E0 y E2, naive para E1).
 # Sin dependencias externas: sin Redis (la grilla en memoria del ADR 0005, que es lo que compara la hipótesis),
 # pasarela de pagos simulada dentro del proceso, rutas en línea recta y sin inyección de fallas.
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test PORT=3301 LOCATION_MODE=$MODE \
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test PORT=3301 LOCATION_MODE=$MODE \
 REDIS_URL= PAYMENT_PROVIDER_URL= ROUTING_PROVIDER=straight-line PLACES_SEARCH_PROVIDER=none CHAOS_ENABLED=false \
 RATE_LIMIT_MAX=100000000 AUTH_RATE_LIMIT_MAX=1000000 LOCATION_RATE_LIMIT_PER_MINUTE=1000000 \
 RIDE_RATE_LIMIT_PER_MINUTE=1000000 JWT_ACCESS_EXPIRES_IN=2h node --import tsx src/server.ts > server.log 2>&1
@@ -737,7 +737,7 @@ Cada viaje es el ciclo completo: pedir → (saga: autorizar el pago por cola) �
 | Máquina | Intel Celeron N4020 (**2 núcleos**, 1,1 GHz), 8 GB RAM, Windows 10 Pro 10.0.19045 |
 | Node.js | v24.16.0 (el proyecto declara 22) |
 | Servicios | PostgreSQL 16, Redis 7 y la pasarela de pagos de prueba en Docker Desktop (WSL2, 3,7 GB asignados) |
-| Servidor medido | Instancia aparte en el puerto 3301, base `uber_db_carga_test`, Redis base lógica 1 (para no mezclar colas con el servidor de desarrollo), límites de tasa altos, `JWT_ACCESS_EXPIRES_IN=2h` |
+| Servidor medido | Instancia aparte en el puerto 3301, base `rumbo_db_carga_test`, Redis base lógica 1 (para no mezclar colas con el servidor de desarrollo), límites de tasa altos, `JWT_ACCESS_EXPIRES_IN=2h` |
 | Dependencias externas | `ROUTING_PROVIDER=straight-line` y `PLACES_SEARCH_PROVIDER=none`: sin esto la cotización llama al OSRM público por internet (p95 de 1,3 s en un smoke de prueba) y la prueba mediría (y saturaría) un servidor ajeno |
 | Generador | k6 v2.4.0 en la misma máquina |
 | Otros procesos | Servidor de desarrollo (`npm run dev`, puertos 3000 y 5173) abierto; durante stress y spike también Chrome con la extensión de Claude |
@@ -749,11 +749,11 @@ sí. Los números de abajo describen **esta máquina**, no un límite del diseñ
 
 ```bash
 # Una vez: base propia
-docker exec uber_postgres_db psql -U uber_user -d postgres -c "CREATE DATABASE uber_db_carga_test"
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5433/uber_db_carga_test npm run setup   # desde backend/
+docker exec rumbo_postgres_db psql -U rumbo_user -d postgres -c "CREATE DATABASE rumbo_db_carga_test"
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5433/rumbo_db_carga_test npm run setup   # desde backend/
 
 # Servidor de medición (desde backend/)
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5433/uber_db_carga_test PORT=3301 LOCATION_MODE=optimized \
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5433/rumbo_db_carga_test PORT=3301 LOCATION_MODE=optimized \
 REDIS_URL=redis://localhost:6379/1 ROUTING_PROVIDER=straight-line PLACES_SEARCH_PROVIDER=none METRICS_TOKEN= \
 RATE_LIMIT_MAX=100000000 AUTH_RATE_LIMIT_MAX=1000000 LOCATION_RATE_LIMIT_PER_MINUTE=1000000 \
 RIDE_RATE_LIMIT_PER_MINUTE=1000000 JWT_ACCESS_EXPIRES_IN=2h node --import tsx src/server.ts > server.log 2>&1
@@ -861,7 +861,7 @@ sistema tendría que asignar en las tres fases y volver, después del pico, a lo
 |---|---|
 | Máquina | Intel Core i3-12100 (**4 núcleos, 8 hilos**), 16 GB RAM, Windows 11 Pro |
 | Node.js | v26.12.1 (el proyecto declara 22) |
-| Base | PostgreSQL 18.6 local, base aparte `uber_db_carga_test` (migrada y con los datos de prueba) |
+| Base | PostgreSQL 18.6 local, base aparte `rumbo_db_carga_test` (migrada y con los datos de prueba) |
 | Redis y pasarela | Redis 7.4 (base lógica 1, vaciada antes de cada corrida) y la pasarela de pagos de prueba, en Docker Desktop |
 | Generador | k6 v2.4.0 en la misma máquina |
 | Otros procesos | Contenedores de la app (backend, frontend, Alloy) **apagados**; PostgreSQL de Docker sin uso; Chrome abierto |
@@ -871,8 +871,8 @@ servidor, que se apaga al terminar):
 
 ```bash
 docker compose stop backend frontend alloy
-docker exec uber_redis redis-cli -n 1 FLUSHDB
-DATABASE_URL=postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test PORT=3301 LOCATION_MODE=optimized REDIS_URL=redis://localhost:6379/1 ROUTING_PROVIDER=straight-line PLACES_SEARCH_PROVIDER=none METRICS_TOKEN= PAYMENT_PROVIDER_URL=http://localhost:4010 RATE_LIMIT_MAX=100000000 AUTH_RATE_LIMIT_MAX=1000000 LOCATION_RATE_LIMIT_PER_MINUTE=1000000 RIDE_RATE_LIMIT_PER_MINUTE=1000000 JWT_ACCESS_EXPIRES_IN=2h node --import tsx src/server.ts > server.log 2>&1 &
+docker exec rumbo_redis redis-cli -n 1 FLUSHDB
+DATABASE_URL=postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test PORT=3301 LOCATION_MODE=optimized REDIS_URL=redis://localhost:6379/1 ROUTING_PROVIDER=straight-line PLACES_SEARCH_PROVIDER=none METRICS_TOKEN= PAYMENT_PROVIDER_URL=http://localhost:4010 RATE_LIMIT_MAX=100000000 AUTH_RATE_LIMIT_MAX=1000000 LOCATION_RATE_LIMIT_PER_MINUTE=1000000 RIDE_RATE_LIMIT_PER_MINUTE=1000000 JWT_ACCESS_EXPIRES_IN=2h node --import tsx src/server.ts > server.log 2>&1 &
 BASE_URL=http://localhost:3301 k6 run load/k6/spike.js
 ```
 

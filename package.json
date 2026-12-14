@@ -1,11 +1,11 @@
 {
-  "name": "tpi-uber-workspace",
+  "name": "rumbo-workspace",
   "version": "1.0.0",
   "private": true,
   "engines": {
     "node": ">=22 <23"
   },
-  "description": "Plataforma de viajes tipo Uber (Pasajero y Conductor) - TPI Programación IV UTN FRRe",
+  "description": "RUMBO: plataforma de viajes en auto y moto. TPI de Programación IV, UTN FRRe",
   "workspaces": [
     "frontend",
     "backend"
@@ -40,7 +40,7 @@
     "vite",
     "express",
     "typescript",
-    "uber",
+    "ride-hailing",
     "socket.io",
     "realtime",
     "jwt",
