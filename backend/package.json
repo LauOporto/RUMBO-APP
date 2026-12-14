@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "API REST y Realtime para plataforma Uber-like (Programación IV - UTN)",
+  "description": "API REST y Realtime de RUMBO, plataforma de viajes",
   "engines": {
     "node": ">=22 <23"
   },

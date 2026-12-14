@@ -24,7 +24,7 @@ No hace falta levantar nada a mano: Playwright arranca **su propio** backend y f
 |---|---|---|
 | Backend | `:3000` | `:3201` |
 | Frontend (Vite) | `:5173` | `:5273` |
-| Base | `uber_db` | `uber_db_e2e_test` |
+| Base | `rumbo_db` | `rumbo_db_e2e_test` |
 
 Por eso se pueden correr con el entorno de desarrollo abierto, sin pisarle datos. La base E2E se crea sola si no
 existe (mismo usuario/host que `DATABASE_URL`); en CI se pasa con `E2E_DATABASE_URL`. Por seguridad, si el nombre de

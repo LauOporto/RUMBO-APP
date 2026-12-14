@@ -42,37 +42,37 @@ export class AppError extends Error {
 
 export class NotFoundError extends AppError {
   constructor(message = 'Recurso no encontrado') {
-    super(message, 404, 'NOT_FOUND', 'https://api.uber-tpi.utn.edu.ar/errors/not-found');
+    super(message, 404, 'NOT_FOUND', 'https://api.rumbo.example/errors/not-found');
   }
 }
 
 export class UnauthorizedError extends AppError {
   constructor(message = 'Credenciales inválidas o token expirado') {
-    super(message, 401, 'UNAUTHORIZED', 'https://api.uber-tpi.utn.edu.ar/errors/unauthorized');
+    super(message, 401, 'UNAUTHORIZED', 'https://api.rumbo.example/errors/unauthorized');
   }
 }
 
 export class ForbiddenError extends AppError {
   constructor(message = 'Acceso denegado al recurso solicitado') {
-    super(message, 403, 'FORBIDDEN', 'https://api.uber-tpi.utn.edu.ar/errors/forbidden');
+    super(message, 403, 'FORBIDDEN', 'https://api.rumbo.example/errors/forbidden');
   }
 }
 
 export class ValidationError extends AppError {
   constructor(message = 'Error de validación en la solicitud', invalidParams?: Array<{ name: string; reason: string }>) {
-    super(message, 400, 'VALIDATION_ERROR', 'https://api.uber-tpi.utn.edu.ar/errors/validation-error', invalidParams);
+    super(message, 400, 'VALIDATION_ERROR', 'https://api.rumbo.example/errors/validation-error', invalidParams);
   }
 }
 
 export class BadRequestError extends AppError {
   constructor(message = 'Petición incorrecta') {
-    super(message, 400, 'BAD_REQUEST', 'https://api.uber-tpi.utn.edu.ar/errors/bad-request');
+    super(message, 400, 'BAD_REQUEST', 'https://api.rumbo.example/errors/bad-request');
   }
 }
 
 export class ConflictError extends AppError {
   constructor(message = 'Conflicto con el estado actual del recurso') {
-    super(message, 409, 'CONFLICT', 'https://api.uber-tpi.utn.edu.ar/errors/conflict');
+    super(message, 409, 'CONFLICT', 'https://api.rumbo.example/errors/conflict');
   }
 }
 
@@ -81,20 +81,20 @@ export class ConflictError extends AppError {
 /** Una operación que crea, cobra o dispara un efecto externo llegó sin `Idempotency-Key`. */
 export class IdempotencyKeyRequiredError extends AppError {
   constructor(message = 'Esta operación exige el encabezado Idempotency-Key (8 a 128 caracteres A-Z, a-z, 0-9, _ o -).') {
-    super(message, 400, 'IDEMPOTENCY_KEY_REQUIRED', 'https://api.uber-tpi.utn.edu.ar/errors/idempotency-key-required');
+    super(message, 400, 'IDEMPOTENCY_KEY_REQUIRED', 'https://api.rumbo.example/errors/idempotency-key-required');
   }
 }
 
 /** La misma clave ya se usó con OTRO cuerpo: no es una repetición, es un error del cliente. */
 export class IdempotencyKeyReusedError extends AppError {
   constructor(message = 'Esta Idempotency-Key ya se usó con un cuerpo distinto. Generá una clave nueva para otra operación.') {
-    super(message, 422, 'IDEMPOTENCY_KEY_REUSED', 'https://api.uber-tpi.utn.edu.ar/errors/idempotency-key-reused');
+    super(message, 422, 'IDEMPOTENCY_KEY_REUSED', 'https://api.rumbo.example/errors/idempotency-key-reused');
   }
 }
 
 /** La primera ejecución con esta clave todavía no terminó (el middleware agrega `Retry-After`). */
 export class IdempotencyRequestInProgressError extends AppError {
   constructor(message = 'Ya hay un pedido en curso con esta Idempotency-Key. Reintentá en unos segundos.') {
-    super(message, 409, 'IDEMPOTENCY_REQUEST_IN_PROGRESS', 'https://api.uber-tpi.utn.edu.ar/errors/idempotency-request-in-progress');
+    super(message, 409, 'IDEMPOTENCY_REQUEST_IN_PROGRESS', 'https://api.rumbo.example/errors/idempotency-request-in-progress');
   }
 }

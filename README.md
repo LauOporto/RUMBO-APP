@@ -1,15 +1,27 @@
-# RUMBO: plataforma de viajes
+# RUMBO
+
+Plataforma de viajes tipo Uber para toda la Argentina: pasajeros que piden viajes en auto o moto, choferes que
+los aceptan desde su panel, seguimiento en tiempo real, soporte y administración.
+
+> [!NOTE]
+> Trabajo práctico integrador de **Programación IV**, en la Tecnicatura Universitaria en Programación de la
+> UTN Facultad Regional Resistencia. Lo desarrollé a lo largo de la cursada 2026.
+
+**[Levantarla con Docker](#probar-la-app)** | **[Guía de pruebas](docs/guia-de-pruebas.md)** | **[Documentación y decisiones](#documentación)**
 
 [![CI](https://github.com/LauOporto/RUMBO-APP/actions/workflows/ci.yml/badge.svg)](https://github.com/LauOporto/RUMBO-APP/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/LauOporto/RUMBO-APP/actions/workflows/codeql.yml/badge.svg)](https://github.com/LauOporto/RUMBO-APP/actions/workflows/codeql.yml)
 
-Plataforma de viajes tipo Uber para toda la Argentina: pasajeros que piden viajes en auto o moto, choferes que
-los aceptan desde su panel, seguimiento en tiempo real, soporte y administración.
-Plataforma de viajes.
+## La app funcionando
 
-| Pasajera: cotización con el recorrido | Chofer: llega un viaje nuevo |
+Un viaje completo, de la cotización al cobro, con la app levantada con Docker (`docker compose --profile app up`).
+Capturas del 14 de diciembre de 2026, siguiendo el [recorrido de 5 minutos](#recorrido-de-5-minutos).
+
+| 1. La pasajera cotiza: precio, ruta por calles y choferes cerca | 2. Al chofer le llega el viaje, con 20 s para aceptar |
 |---|---|
-| ![Pantalla de la pasajera con la cotización y el recorrido en el mapa](docs/img/pasajera-cotizacion.png) | ![Popup de viaje nuevo en el panel del chofer, con cuenta regresiva](docs/img/chofer-oferta.png) |
+| ![Pantalla de la pasajera con el origen UTN FRRe, el destino Terminal de Ómnibus, la tarifa de $ 7.175,73 y el recorrido en el mapa](docs/img/app-1-cotizacion.png) | ![Panel del chofer con el aviso de viaje nuevo, la tarifa, la distancia y los botones Aceptar y Rechazar](docs/img/app-2-oferta.png) |
+| **3. Viaje en curso: la pasajera lo sigue en vivo** | **4. Viaje finalizado y cobrado** |
+| ![Pantalla de la pasajera con el viaje en curso, los datos del chofer y el pago autorizado](docs/img/app-3-en-curso.png) | ![Pantalla de la pasajera con el último viaje finalizado y la tarifa final](docs/img/app-4-finalizado.png) |
 
 - [Probar la app](#probar-la-app): levantarla con Docker, usuarios y un recorrido de 5 minutos.
 - [**Guía de pruebas**](docs/guia-de-pruebas.md): todo lo que hace la app, prueba por prueba, con qué tocar y qué tiene
@@ -42,7 +54,7 @@ La primera vez tarda entre 1 y 3 minutos (descarga imágenes y compila). El últ
 PostgreSQL, Redis, la pasarela de pagos de prueba, `migrate` (crea las tablas y los datos de prueba y termina), el
 backend y el frontend. Termina cuando el backend responde que está listo.
 
-Para comprobar que está todo arriba: `docker compose --profile app ps` muestra `uber_backend_api` como **healthy**, y
+Para comprobar que está todo arriba: `docker compose --profile app ps` muestra `rumbo_backend_api` como **healthy**, y
 http://localhost:3000/ready responde `READY`.
 
 ### Entrar
@@ -99,7 +111,7 @@ docker compose --profile app up -d       # volver a levantarla (sin --build, si 
 | `Cannot connect to the Docker daemon` o `failed to connect to the docker API` | Docker Desktop está cerrado: abrirlo, esperar a que diga "Engine running" y repetir el comando. |
 | `port is already allocated` o `address already in use` | Otro programa usa uno de los puertos. Cambiarlo en `.env` y repetir: `FRONTEND_PORT` (8080), `BACKEND_PORT` (3000), `DB_PORT` (15432), `REDIS_PORT` (6379), `PAYMENT_SANDBOX_PORT` (4010). Si se cambia `BACKEND_PORT`, Swagger queda en ese puerto; la app sigue en el del frontend. Si se cambia `DB_PORT` y se corre sin Docker, cambiar también el puerto de `DATABASE_URL`. |
 | `Falta DB_PASSWORD en .env` (o `JWT_SECRET`) | Falta el paso `cp .env.example .env`. |
-| La pantalla de ingreso no carga o dice que no hay conexión | El backend todavía está arrancando: esperar unos segundos. `docker compose --profile app ps` debe mostrar `uber_backend_api` como healthy; si no, `docker compose --profile app logs backend migrate`. |
+| La pantalla de ingreso no carga o dice que no hay conexión | El backend todavía está arrancando: esperar unos segundos. `docker compose --profile app ps` debe mostrar `rumbo_backend_api` como healthy; si no, `docker compose --profile app logs backend migrate`. |
 | La cotización dice "No hay autos cerca" | El chofer tiene que estar conectado **y** reportando ubicación (tilde "Reportar cada 3 s"); una posición de hace más de 30 s no cuenta. |
 | La pasajera ve su viaje anterior y no puede pedir otro | Cada pasajero tiene un solo viaje activo: terminarlo o cancelarlo ("Cancelar el viaje…"), o entrar con otro pasajero. |
 | La cotización dice "ruta en línea recta" | El servidor público de rutas (OSRM) no respondió a tiempo; la app sigue funcionando con la distancia en línea recta. |
@@ -196,7 +208,7 @@ Notas:
 - `docker compose up -d` (sin perfil) levanta solo los servicios auxiliares: **PostgreSQL, Redis y la pasarela de pagos
   de prueba**. El PostgreSQL de Docker escucha en el puerto **15432** del host (`DB_PORT`) para no chocar con un
   PostgreSQL instalado en la máquina, que suele usar el 5432; `DATABASE_URL` en `.env.example` ya apunta al 15432.
-- `npm test` usa una base aparte, `<nombre de la base>_test` (por defecto `uber_db_test`), que crea y migra sola. Nunca toca
+- `npm test` usa una base aparte, `<nombre de la base>_test` (por defecto `rumbo_db_test`), que crea y migra sola. Nunca toca
   la base de desarrollo. Necesita PostgreSQL levantado (paso 2).
 - Si falta una variable de entorno o tiene un valor inválido, el backend no arranca y dice cuál es.
 - Con el servidor arriba: documentación interactiva de la API en `http://localhost:3000/docs`.
@@ -382,3 +394,8 @@ docs/                guía de pruebas, ADR, modelo, API, mediciones, colección 
 docker-compose.yml   PostgreSQL, Redis y pasarela de pagos; perfil app: migrate + backend + frontend; perfil observability: Grafana Alloy
 .env.example         todas las variables con valores de ejemplo
 ```
+
+## Autor
+
+**Lautaro Oporto**, Técnico Universitario en Programación (UTN Facultad Regional Resistencia).
+[GitHub](https://github.com/LauOporto) y [LinkedIn](https://www.linkedin.com/in/lautaro-oporto-aab185316/).

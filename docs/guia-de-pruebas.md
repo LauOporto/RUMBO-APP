@@ -514,7 +514,7 @@ Otras comprobaciones:
 - **Límite de pedidos:** repetir muchas veces seguidas `POST /api/v1/auth/login` con una contraseña incorrecta termina
   en **429 Too Many Requests**.
 - **Errores en formato estándar:** todo error responde con el formato RFC 7807 (`type`, `title`, `status`, `detail`,
-  `code`, `requestId`); el `requestId` aparece en los logs del backend (`docker logs uber_backend_api`).
+  `code`, `requestId`); el `requestId` aparece en los logs del backend (`docker logs rumbo_backend_api`).
 - **Pantalla Estado** (menú **Estado**, visible para todos): muestra `/health`, `/ready` e `/info` del backend.
 
 ---

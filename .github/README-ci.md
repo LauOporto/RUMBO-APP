@@ -9,9 +9,9 @@ Los cinco jobs corren en paralelo; el PR queda en verde solo si pasan todos.
 
 | Job | Qué hace | Qué lo hace fallar |
 |---|---|---|
-| **backend** | `npm ci` en la raíz → `npm run lint --if-present` → `tsc` → Vitest con un servicio `postgres:16` (los tests crean y migran `uber_db_test` solos). | Un error de lint (si el script existe), de tipos o un test en rojo. |
+| **backend** | `npm ci` en la raíz → `npm run lint --if-present` → `tsc` → Vitest con un servicio `postgres:16` (los tests crean y migran `rumbo_db_test` solos). | Un error de lint (si el script existe), de tipos o un test en rojo. |
 | **frontend** | `npm ci` → `oxlint` → `tsc -b && vite build`. | Un error de lint (los *warnings* no cortan), de tipos o de build. |
-| **e2e** | Servicio `postgres:16` con la base `uber_db_e2e_test` → `npm run setup` (migrar y sembrar) → `npx playwright install --with-deps chromium` → `npm run test:e2e`. Playwright levanta su propio backend (:3201) y frontend (:5273). Sube **siempre** el reporte HTML y los traces como artifact `playwright-report` (14 días). | Un test E2E que falla también en el reintento (en CI cada test se reintenta una vez; si pasa en el reintento el reporte lo marca *flaky*). |
+| **e2e** | Servicio `postgres:16` con la base `rumbo_db_e2e_test` → `npm run setup` (migrar y sembrar) → `npx playwright install --with-deps chromium` → `npm run test:e2e`. Playwright levanta su propio backend (:3201) y frontend (:5273). Sube **siempre** el reporte HTML y los traces como artifact `playwright-report` (14 días). | Un test E2E que falla también en el reintento (en CI cada test se reintenta una vez; si pasa en el reintento el reporte lo marca *flaky*). |
 | **audit** | `npm audit --audit-level=high` sobre el lockfile de la raíz (backend + frontend). | Cualquier vulnerabilidad **alta o crítica** en dependencias (directas o transitivas). Las moderadas se informan sin cortar. |
 | **semgrep** | SAST con la imagen oficial `semgrep/semgrep:1.187.0` y las reglas `p/javascript`, `p/typescript`, `p/owasp-top-ten`, sin telemetría (`--metrics=off`). | Cualquier hallazgo (`--error`). |
 

@@ -2,12 +2,12 @@ services:
   # Base de Datos Transaccional Primaria (RT-02: Proveedor 1 - PostgreSQL)
   postgres-db:
     image: postgres:16-alpine
-    container_name: uber_postgres_db
+    container_name: rumbo_postgres_db
     restart: always
     environment:
-      POSTGRES_USER: ${DB_USER:-uber_user}
+      POSTGRES_USER: ${DB_USER:-rumbo_user}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env (cp .env.example .env)}
-      POSTGRES_DB: ${DB_NAME:-uber_db}
+      POSTGRES_DB: ${DB_NAME:-rumbo_db}
     ports:
       # Puerto del host configurable (DB_PORT). 15432 por defecto: poco común, no choca con un PostgreSQL instalado
       # (5432) ni con otro de Docker (5433).
@@ -16,7 +16,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-uber_user} -d ${DB_NAME:-uber_db}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-rumbo_user} -d ${DB_NAME:-rumbo_db}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -25,7 +25,7 @@ services:
   # colas de mensajes (BullMQ, ADR 0014). Si no está, el backend usa adaptadores en memoria y sigue funcionando.
   redis:
     image: redis:7.4-alpine
-    container_name: uber_redis
+    container_name: rumbo_redis
     restart: always
     # appendonly: los trabajos encolados sobreviven a un reinicio de Redis.
     command: ["redis-server", "--appendonly", "yes"]
@@ -49,7 +49,7 @@ services:
   # los tipos, --experimental-strip-types).
   payment-sandbox:
     image: node:22-alpine
-    container_name: uber_payment_sandbox
+    container_name: rumbo_payment_sandbox
     restart: unless-stopped
     command: ["node", "--experimental-strip-types", "--no-warnings", "/app/payment-sandbox.ts"]
     environment:
@@ -78,7 +78,7 @@ services:
       postgres-db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://${DB_USER:-uber_user}:${DB_PASSWORD:?Falta DB_PASSWORD en .env}@postgres-db:5432/${DB_NAME:-uber_db}
+      DATABASE_URL: postgresql://${DB_USER:-rumbo_user}:${DB_PASSWORD:?Falta DB_PASSWORD en .env}@postgres-db:5432/${DB_NAME:-rumbo_db}
       JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Falta JWT_REFRESH_SECRET en .env}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
@@ -94,7 +94,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
       target: runner
-    container_name: uber_backend_api
+    container_name: rumbo_backend_api
     restart: unless-stopped
     depends_on:
       postgres-db:
@@ -108,7 +108,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      DATABASE_URL: postgresql://${DB_USER:-uber_user}:${DB_PASSWORD:?Falta DB_PASSWORD en .env}@postgres-db:5432/${DB_NAME:-uber_db}
+      DATABASE_URL: postgresql://${DB_USER:-rumbo_user}:${DB_PASSWORD:?Falta DB_PASSWORD en .env}@postgres-db:5432/${DB_NAME:-rumbo_db}
       JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Falta JWT_REFRESH_SECRET en .env}
       # El frontend en Docker se sirve en el 8080 (nginx) y en desarrollo en el 5173 (Vite).
@@ -171,7 +171,7 @@ services:
         # Botón "Dev" (abajo a la derecha): simular la ubicación del pasajero sin GPS. Útil para probar la app desde
         # fuera de Gran Resistencia; con false el build queda como el de un usuario final.
         VITE_DEV_TOOLS: ${VITE_DEV_TOOLS:-true}
-    container_name: uber_frontend_web
+    container_name: rumbo_frontend_web
     restart: unless-stopped
     depends_on:
       backend:
@@ -185,7 +185,7 @@ services:
   # activo, y un `:?` rompería el `docker compose up` normal de quien no usa Grafana Cloud.
   alloy:
     image: grafana/alloy:v1.21.3
-    container_name: uber_alloy
+    container_name: rumbo_alloy
     profiles: ["observability"]
     restart: unless-stopped
     # El backend está en el perfil "app": si no está activo (backend corriendo fuera de Docker), Alloy arranca igual.

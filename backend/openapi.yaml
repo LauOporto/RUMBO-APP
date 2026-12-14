@@ -1404,7 +1404,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Problem' }
           example:
-            type: https://api.uber-tpi.utn.edu.ar/errors/validation-error
+            type: https://api.rumbo.example/errors/validation-error
             title: Validation
             status: 400
             detail: Datos de la petición inválidos
@@ -1470,7 +1470,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Problem' }
           example:
-            type: https://api.uber-tpi.utn.edu.ar/errors/auth-rate-limit-exceeded
+            type: https://api.rumbo.example/errors/auth-rate-limit-exceeded
             title: Too Many Auth Requests
             status: 429
             detail: Demasiados intentos de autenticación. Esperá antes de volver a intentar.
@@ -1508,7 +1508,7 @@ components:
       description: Formato único de error (RFC 7807). `code` es el que el cliente usa para decidir; `detail` es para personas.
       required: [type, title, status, detail, instance, code, timestamp]
       properties:
-        type: { type: string, format: uri, example: 'https://api.uber-tpi.utn.edu.ar/errors/ride-not-available' }
+        type: { type: string, format: uri, example: 'https://api.rumbo.example/errors/ride-not-available' }
         title: { type: string, example: Domain Rule Violation }
         status: { type: integer, example: 409 }
         detail: { type: string, example: El viaje ya no está disponible }

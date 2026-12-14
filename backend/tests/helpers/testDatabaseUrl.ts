@@ -6,9 +6,9 @@
 export function resolveTestDatabaseUrl(env: Record<string, string | undefined> = process.env): string {
   if (env.TEST_DATABASE_URL) return env.TEST_DATABASE_URL;
 
-  const base = env.DATABASE_URL ?? 'postgresql://uber_user:uber_password@localhost:5432/uber_db';
+  const base = env.DATABASE_URL ?? 'postgresql://rumbo_user:rumbo_password@localhost:5432/rumbo_db';
   const url = new URL(base);
-  const databaseName = url.pathname.replace(/^\//, '') || 'uber_db';
+  const databaseName = url.pathname.replace(/^\//, '') || 'rumbo_db';
   url.pathname = `/${databaseName.endsWith('_test') ? databaseName : `${databaseName}_test`}`;
   return url.toString();
 }

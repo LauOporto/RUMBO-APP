@@ -50,7 +50,7 @@ describe('Health, readiness e info', () => {
 
     it('base caída → 503; el motivo va al log con el requestId, no a la respuesta', async () => {
       vi.spyOn(container.pool, 'query').mockRejectedValue(
-        new Error('la autentificación password falló para el usuario «uber_user» en 10.0.0.5')
+        new Error('la autentificación password falló para el usuario «rumbo_user» en 10.0.0.5')
       );
       const warn = vi.spyOn(logger, 'warn');
 
@@ -61,11 +61,11 @@ describe('Health, readiness e info', () => {
         status: 'NOT_READY',
         checks: { database: { status: 'DOWN' } }
       });
-      expect(JSON.stringify(res.body)).not.toMatch(/uber_user|10\.0\.0\.5|password/);
+      expect(JSON.stringify(res.body)).not.toMatch(/rumbo_user|10\.0\.0\.5|password/);
       expect(warn).toHaveBeenCalledWith(
         'Readiness: database no está disponible',
         'Readiness',
-        expect.objectContaining({ reason: expect.stringContaining('uber_user') })
+        expect.objectContaining({ reason: expect.stringContaining('rumbo_user') })
       );
     });
 
@@ -81,7 +81,7 @@ describe('Health, readiness e info', () => {
     const res = await request(app).get('/info');
 
     expect(res.status).toBe(200);
-    expect(res.body.name).toContain('Uber');
+    expect(res.body.name).toContain('RUMBO');
     expect(res.body.docsUrl).toBe('/docs');
   });
 

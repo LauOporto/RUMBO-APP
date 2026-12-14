@@ -21,7 +21,7 @@
  * (monitorEventLoopDelay: p99 y máximo), memoria (RSS y heap máximos) y los errores de consistencia.
  *
  * Uso (desde backend/; la base TIENE que terminar en "_test" porque se vacía al empezar cada corrida):
- *   npm run bench:assignment -- --database-url postgresql://uber_user:<password>@localhost:5432/uber_db_carga_test \
+ *   npm run bench:assignment -- --database-url postgresql://rumbo_user:<password>@localhost:5432/rumbo_db_carga_test \
  *     --mode locked --runs 3 --duration 30 --output ../docs/mediciones/carrera-locked.json
  */
 import pg from 'pg';
